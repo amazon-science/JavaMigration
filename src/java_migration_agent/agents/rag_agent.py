@@ -2,7 +2,7 @@
 
 from typing import List, Any
 
-from strands_tools import editor
+from strands.vended_tools import edit, read, write
 
 from java_migration_agent.config.settings import Config
 from java_migration_agent.core.base_agent import BaseMigrationAgent
@@ -16,7 +16,7 @@ class RAGAgent(BaseMigrationAgent):
 
     This agent has access to:
     - A restricted shell for running commands
-    - An editor for modifying files
+    - File read, write and edit tools for modifying files
     - A dependency version search tool that provides Java 17 compatible versions
 
     The search tool allows the agent to look up recommended versions for dependencies
@@ -37,10 +37,10 @@ class RAGAgent(BaseMigrationAgent):
         Get the list of tools for this agent.
 
         Returns:
-            List containing restricted shell, editor, and dependency search
+            List containing restricted shell, read, write, edit, and dependency search
         """
         if not self.repository:
             raise ValueError("Repository must be set before getting tools")
 
         restricted_shell = create_restricted_shell(self.repository.path)
-        return [restricted_shell, editor, search_dependency_version]
+        return [restricted_shell, read, write, edit, search_dependency_version]

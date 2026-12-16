@@ -2,7 +2,7 @@
 
 from typing import List, Any
 
-from strands_tools import editor
+from strands.vended_tools import edit, read, write
 
 from java_migration_agent.config.settings import Config
 from java_migration_agent.core.base_agent import BaseMigrationAgent
@@ -15,7 +15,7 @@ class BaselineAgent(BaseMigrationAgent):
 
     This agent only has access to:
     - A restricted shell for running commands
-    - An editor for modifying files
+    - File read, write and edit tools for modifying files
 
     It must discover and implement all migration steps on its own.
     """
@@ -34,10 +34,10 @@ class BaselineAgent(BaseMigrationAgent):
         Get the list of tools for this agent.
 
         Returns:
-            List containing restricted shell and editor
+            List containing restricted shell and the read, write and edit tools
         """
         if not self.repository:
             raise ValueError("Repository must be set before getting tools")
 
         restricted_shell = create_restricted_shell(self.repository.path)
-        return [restricted_shell, editor]
+        return [restricted_shell, read, write, edit]
