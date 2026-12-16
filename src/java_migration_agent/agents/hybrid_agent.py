@@ -2,7 +2,7 @@
 
 from typing import List, Any
 
-from strands_tools import editor
+from strands.vended_tools import edit, read, write
 
 from java_migration_agent.config.settings import Config
 from java_migration_agent.core.base_agent import BaseMigrationAgent
@@ -17,7 +17,7 @@ class HybridAgent(BaseMigrationAgent):
 
     This agent:
     1. Preprocesses the repository by updating JDK settings and dependencies
-    2. Then uses shell and editor to fix any remaining issues
+    2. Then uses shell and the read, write and edit tools to fix any remaining issues
 
     The preprocessing gives the agent a head start on common migration tasks.
     """
@@ -46,10 +46,10 @@ class HybridAgent(BaseMigrationAgent):
         Get the list of tools for this agent.
 
         Returns:
-            List containing restricted shell and editor
+            List containing restricted shell and the read, write and edit tools
         """
         if not self.repository:
             raise ValueError("Repository must be set before getting tools")
 
         restricted_shell = create_restricted_shell(self.repository.path)
-        return [restricted_shell, editor]
+        return [restricted_shell, read, write, edit]
